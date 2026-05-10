@@ -1,0 +1,105 @@
+import { Bell, User, ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./ui/dropdown-menu";
+import { Avatar, AvatarFallback } from "./ui/avatar";
+import { Badge } from "./ui/badge";
+import type { UserRole } from "../App";
+import type { StudentPage } from "./UniversityDashboard";
+
+interface UniversityHeaderProps {
+  role: UserRole;
+  onPageChange: (page: StudentPage) => void;
+}
+
+export function UniversityHeader({ role, onPageChange }: UniversityHeaderProps) {
+  const [notificationCount] = useState(3);
+
+  const getInitials = (name: string) =>
+    name
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((n) => n[0]?.toUpperCase())
+      .join("");
+
+  const realName =
+    role === "student"
+      ? "Theekshana Wickramasinghe"
+      : "User";
+
+  const rolePossessionLabel =
+    role === "student" ? "Student" : role.replace("-", " ").replace(/(^\w|\s\w)/g, (m) => m.toUpperCase());
+
+  const userInitials = getInitials(realName);
+
+
+
+  return (
+    <header className="bg-white border-b border-orange-200 shadow-sm">
+      <div className="flex items-center justify-between px-6 py-4">
+        {/* Left side - Page title */}
+        <div>
+          <h2 className="text-2xl font-bold text-gray-800">Dashboard</h2>
+          <p className="text-sm text-gray-500">Welcome back, {realName}!</p>
+
+        </div>
+
+        {/* Right side - Notifications and Profile */}
+        <div className="flex items-center gap-4">
+          {/* Notifications */}
+          <button className="relative p-2 rounded-lg hover:bg-orange-50 transition-all duration-300 hover:scale-105">
+            <Bell className="w-6 h-6 text-gray-600" />
+            {notificationCount > 0 && (
+              <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-orange-500 text-white text-xs animate-pulse">
+                {notificationCount}
+              </Badge>
+            )}
+          </button>
+
+          {/* Profile Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button className="flex items-center gap-3 p-2 rounded-lg hover:bg-orange-50 transition-all duration-300 hover:scale-[1.02]">
+                <Avatar className="h-10 w-10 border-2 border-orange-500">
+                  <AvatarFallback className="bg-gradient-to-br from-amber-600 to-orange-600 text-white font-semibold">
+                    {userInitials}
+                  </AvatarFallback>
+                </Avatar>
+
+                <div className="text-left hidden md:block">
+                  <p className="text-sm font-semibold text-gray-800">
+                    {rolePossessionLabel}: {realName}
+                  </p>
+                  <p className="text-xs text-gray-500">{rolePossessionLabel}</p>
+
+
+                </div>
+                <ChevronDown className="w-4 h-4 text-gray-500" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuItem
+                onClick={() => onPageChange("account-details")}
+                className="cursor-pointer hover:bg-orange-50"
+              >
+                <User className="w-4 h-4 mr-2" />
+                Account Details
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => onPageChange("edit-profile")}
+                className="cursor-pointer hover:bg-orange-50"
+              >
+                <User className="w-4 h-4 mr-2" />
+                Edit Profile
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem className="cursor-pointer text-red-600 hover:bg-red-50">
+                Sign Out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+    </header>
+  );
+}
