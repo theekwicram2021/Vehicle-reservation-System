@@ -8,6 +8,8 @@ import { UniversityDeputyDashboard } from "./roles/UniversityDeputyDashboard";
 import { FacultyDeputyDashboard } from "./roles/General DeputyDashboard";
 import { DeanDashboard } from "./roles/DeanDashboard";
 import { FleetStatusView } from "./roles/FleetStatusView";
+import { SeniorOfficerDashboard } from "./roles/SeniorOfficerDashboard";
+
 import type { UserRole } from "../App";
 
 export type StudentPage = "reservation-form" | "messages" | "previous-requests" | "account-details" | "edit-profile" | "dashboard" | "approvals" | "users" | "analytics" | "settings" | "fleet-status";
@@ -30,8 +32,10 @@ export function UniversityDashboard({ role }: UniversityDashboardProps) {
     if (role === "university-deputy") return <UniversityDeputyDashboard />;
     if (role === "faculty-deputy") return <FacultyDeputyDashboard />;
     if (role === "dean") return <DeanDashboard />;
+    if (role === "senior-officer") return <SeniorOfficerDashboard />;
     return null;
   };
+
 
   return (
     <div className="flex h-screen bg-gray-50">

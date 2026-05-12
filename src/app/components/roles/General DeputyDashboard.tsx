@@ -81,9 +81,10 @@ export function FacultyDeputyDashboard() {
         <CardContent className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              { dept: "Computer Science", requests: 28, pending: 2, approved: 24 },
-              { dept: "Mechanical Engineering", requests: 22, pending: 1, approved: 20 },
-              { dept: "Electrical Engineering", requests: 18, pending: 2, approved: 15 },
+              { dept: "Faculty of Applied Sciences", requests: 28, pending: 2, approved: 24 },
+              { dept: "Faculty of medicine", requests: 22, pending: 1, approved: 20 },
+              { dept: "Faculty of Business studies", requests: 18, pending: 2, approved: 15 },
+
             ].map((dept, i) => (
               <div key={i} className="p-4 bg-gradient-to-br from-teal-50 to-white rounded-lg border border-teal-100 hover:shadow-md transition-shadow">
                 <h4 className="font-semibold text-gray-800 mb-3">{dept.dept}</h4>

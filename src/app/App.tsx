@@ -3,7 +3,7 @@ import { UniversityDashboard } from "./components/UniversityDashboard";
 import { RoleSwitcher } from "./components/RoleSwitcher";
 import { Toaster } from "./components/ui/sonner";
 
-export type UserRole = "student" | "faculty-admin" | "university-deputy" | "faculty-deputy" | "dean";
+export type UserRole = "student" | "faculty-admin" | "university-deputy" | "faculty-deputy" | "dean" | "senior-officer";
 
 export default function App() {
   const [currentRole, setCurrentRole] = useState<UserRole>("student");

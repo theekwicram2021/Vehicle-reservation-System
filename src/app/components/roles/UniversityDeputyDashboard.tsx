@@ -80,11 +80,12 @@ export function UniversityDeputyDashboard() {
         <CardContent className="p-6 bg-amber-50/30">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { name: "Engineering", requests: 78, vehicles: 12 },
-              { name: "Medicine", requests: 65, vehicles: 10 },
-              { name: "Business", requests: 52, vehicles: 8 },
-              { name: "Science", requests: 45, vehicles: 7 },
+              { name: "Faculty of Applied Sciences", requests: 78, vehicles: 12 },
+              { name: "Faculty of medicine", requests: 65, vehicles: 10 },
+              { name: "Faculty of Business studies", requests: 52, vehicles: 8 },
+              { name: "Faculty of Applied Sciences", requests: 45, vehicles: 7 },
             ].map((faculty, i) => (
+
               <div key={i} className="p-4 bg-white rounded-lg border-l-4 border-orange-500 hover:shadow-md hover:scale-[1.02] transition-all duration-200">
                 <h4 className="font-semibold text-gray-800 mb-3">{faculty.name}</h4>
                 <div className="space-y-2">

@@ -7,8 +7,9 @@ export function AccountDetailsPage() {
   const accountData = {
     name: "Theekshana Wickramasinghe",
     studentId: "STU-2022-222153",
-    faculty: "Faculty of Applied Science",
-    department: "Computer Science",
+    faculty: "Faculty of Applied Sciences",
+    department: "Faculty of Applied Sciences",
+
     email: "theeks21@wyb.edu",
     phone: "+94 706663031",
     enrollmentDate: "September 1, 2024",

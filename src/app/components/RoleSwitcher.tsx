@@ -12,8 +12,9 @@ export function RoleSwitcher({ currentRole, onRoleChange }: RoleSwitcherProps) {
   const roles = [
     { value: "student", label: "User", description: "User dashboard with reservation forms" },
     { value: "university-deputy", label: "University Deputy Registrar", description: "University-wide oversight" },
-    { value: "faculty-deputy", label: "Faculty Deputy Registrar", description: "Faculty-level operations" },
-    { value: "Dean", label: "Dean of Faculty", description: "Executive overview and analytics" },
+    { value: "faculty-deputy", label: "Genaral Deputy Registar", description: "Faculty-level operations" },
+    { value: "dean", label: "Dean of Faculty", description: "Executive overview and analytics" },
+    { value: "senior-officer", label: "Senior Officer", description: "Request monitoring and complaint handling" },
   ] as const;
 
   return (

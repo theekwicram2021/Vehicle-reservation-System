@@ -61,7 +61,9 @@ export function UniversitySidebar({ role, currentPage, onPageChange }: Universit
             {role === "student" ? "User" :
              role === "faculty-admin" ? "Faculty Admin" :
              role === "university-deputy" ? "University Deputy" :
-             role === "faculty-deputy" ? "Faculty Deputy" : "Dean"}
+             role === "faculty-deputy" ? "Faculty Deputy" :
+             role === "senior-officer" ? "Senior Officer" : "Dean"}
+
           </p>
         </div>
       </div>

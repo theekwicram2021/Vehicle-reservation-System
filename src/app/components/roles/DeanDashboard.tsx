@@ -11,22 +11,7 @@ export function DeanDashboard() {
       </div>
 
       {/* Executive Summary */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="shadow-lg border-0 border-l-4 border-l-blue-600 hover:shadow-xl transition-all duration-200 hover:scale-102">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Faculty Budget</p>
-                <p className="text-3xl font-bold text-blue-600">$85K</p>
-              </div>
-              <div className="bg-blue-100 p-3 rounded-full">
-                <Award className="w-8 h-8 text-blue-600" />
-              </div>
-            </div>
-            <p className="text-xs text-green-600 mt-2">↑ 12% from last month</p>
-          </CardContent>
-        </Card>
-
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card className="shadow-lg border-0 border-l-4 border-l-emerald-600 hover:shadow-xl transition-all duration-200 hover:scale-102">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
@@ -129,9 +114,10 @@ export function DeanDashboard() {
           <CardContent className="p-6">
             <div className="space-y-4">
               {[
-                { rank: 1, dept: "Computer Science", score: 98 },
-                { rank: 2, dept: "Mechanical Eng.", score: 95 },
-                { rank: 3, dept: "Electrical Eng.", score: 92 },
+                { rank: 1, dept: "Faculty of Applied Sciences", score: 98 },
+                { rank: 2, dept: "Faculty of medicine", score: 95 },
+                { rank: 3, dept: "Faculty of Business studies", score: 92 },
+
               ].map((dept) => (
                 <div key={dept.rank} className="flex items-center gap-3 p-3 bg-gradient-to-r from-purple-50 to-white rounded-lg border border-purple-100">
                   <div className={`flex items-center justify-center w-8 h-8 rounded-full font-bold text-white ${
@@ -195,7 +181,6 @@ export function DeanDashboard() {
           <CardContent className="p-6">
             <div className="space-y-3">
               {[
-                { item: "Annual Budget Approval", priority: "high", due: "3 days" },
                 { item: "New Vehicle Purchase Request", priority: "medium", due: "1 week" },
                 { item: "Policy Update Review", priority: "medium", due: "2 weeks" },
                 { item: "Department Expansion Plan", priority: "low", due: "1 month" },
